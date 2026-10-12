@@ -18,11 +18,6 @@ PRODUCT_SOONG_NAMESPACES += \
 # Product Shipping API
 PRODUCT_SHIPPING_API_LEVEL := 29
 
-# The crDroid bridge kernel lacks KFENCE and CFI_CLANG, which the FCM 7
-# kernel requirements ask for. Drop this once the kernel moves to the
-# LineageOS 4.19 common kernel (lineage-20), which has both (phase C4b).
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
-
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
