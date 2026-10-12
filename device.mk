@@ -35,7 +35,7 @@ PRODUCT_PACKAGES += \
 
 # APN
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/overlays/CarrierConfig/etc/apns-conf.xml:system/etc/apns-conf.xml
+    $(LOCAL_PATH)/rro_overlays/CarrierConfigOverlay/etc/apns-conf.xml:system/etc/apns-conf.xml
 
 # Audio
 PRODUCT_PACKAGES += \
@@ -327,18 +327,16 @@ PRODUCT_PACKAGES += \
     libstagefright_softomx_plugin.vendor
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-lineage
-
 PRODUCT_PACKAGES += \
     CarrierConfigOverlay \
-    FrameworksCustomChime \
-    FrameworksResChime \
-    SettingsResChime \
-    SystemUIResChime \
-    TelephonyResChime \
-    WifiResCommon \
-    Launcher3DeviceOverlay
+    FrameworksOverlay \
+    Launcher3DeviceOverlay \
+    LineageSDKResCommon \
+    LineageSettingsProviderOverlay \
+    SettingsOverlay \
+    SystemUIOverlay \
+    TelephonyOverlay \
+    WifiOverlay
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -572,7 +570,6 @@ PRODUCT_PACKAGES += \
     libwpa_client \
     vendor.qti.hardware.wifi.hostapd@1.2.vendor \
     vendor.qti.hardware.wifi.supplicant@2.2.vendor \
-    WifiResCommon \
     wpa_supplicant \
     wpa_supplicant.conf
 
