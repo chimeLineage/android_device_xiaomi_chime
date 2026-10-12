@@ -15,7 +15,6 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
     hardware/google/pixel \
-    hardware/qcom-caf/common/libqti-perfd-client \
     hardware/xiaomi
 
 # Product Shipping API
@@ -344,10 +343,6 @@ PRODUCT_PACKAGES += \
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_BUILD_SUPER_PARTITION := false
-
-# Perf
-PRODUCT_PACKAGES += \
-    libqti-perfd-client
 
 # Power (as pro1x: the QTI AIDL power HAL with the bengal hints)
 PRODUCT_PACKAGES += \

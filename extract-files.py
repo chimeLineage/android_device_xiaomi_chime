@@ -37,11 +37,18 @@ lib_fixups: lib_fixups_user_type = {
     (   'com.qualcomm.qti.dpm.api@1.0',
         'libmmosal',
         'vendor.qti.hardware.fm@1.0',
+        'vendor.qti.hardware.wifidisplaysession@1.0',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # As in pro1x lineage-24.0:
+    'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
+        .add_needed('libgui_shim.so'),
+    'vendor/lib64/hw/camera.qcom.so': blob_fixup()
+        .add_needed('libcamera_metadata_shim.so'),
+
     'vendor/lib64/camera/components/com.qti.node.mialgocontrol.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
 
@@ -57,10 +64,6 @@ blob_fixups: blob_fixups_user_type = {
      'vendor/lib64/hw/focal_fingerprint.focal.default.so',
      'vendor/lib64/hw/gf_fingerprint.goodix.default.so',): blob_fixup()
         .fix_soname(),
-
-    ('vendor/bin/STFlashTool',
-     'vendor/lib64/libstfactory-vendor.so',): blob_fixup()
-        .add_needed('libbase_shim.so'),
 
     ('vendor/lib64/libalLDC.so',
      'vendor/lib64/libalhLDC.so'): blob_fixup()
