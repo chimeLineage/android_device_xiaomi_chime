@@ -5,8 +5,14 @@
 #
 
 # Inherit from those products. Most specific first.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+# 64-bit apps only. The 2nd arch stays for the vendor services that are
+# still 32-bit: OMX (hardware video) and ssgqmigd.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+
+# No pay-TV tuner, so no HIDL CAS service. base_vendor.mk reads this and is
+# imported (via full_base_telephony.mk) before device.mk, so it lives here.
+TARGET_REQUIRES_HIDL_CAS_HAL := false
 
 # Inherit from chime device
 $(call inherit-product, device/xiaomi/chime/device.mk)
