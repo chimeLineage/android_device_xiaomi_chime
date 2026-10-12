@@ -112,6 +112,12 @@ PRODUCT_PACKAGES += \
     libgui_vendor \
     Aperture
 
+# CAS
+# The lazy AIDL service overrides the com.android.hardware.cas apex from
+# base_vendor.mk, which starts at boot. No tuner here, so start it only on demand.
+PRODUCT_PACKAGES += \
+    android.hardware.cas-service.example-lazy
+
 # Component overrides
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/component-overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/component-overrides.xml
