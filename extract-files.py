@@ -50,6 +50,7 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcamera_metadata_shim.so'),
 
     'vendor/lib64/camera/components/com.qti.node.mialgocontrol.so': blob_fixup()
+        .strip_debug_sections()
         .add_needed('libpiex_shim.so'),
 
     ('vendor/lib64/mediadrm/libwvdrmengine.so',
