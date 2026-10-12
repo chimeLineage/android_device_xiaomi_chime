@@ -233,7 +233,7 @@ USE_SENSOR_MULTI_HAL := true
 TARGET_USE_AOSP_SURFACEFLINGER := true
 
 # Touchpanel
-#TARGET_TAP_TO_WAKE_NODE := "/sys/touchpanel/double_tap"
+TARGET_TAP_TO_WAKE_NODE := "/sys/touchpanel/double_tap"
 
 # Verified Boot
 BOARD_AVB_ENABLE := true

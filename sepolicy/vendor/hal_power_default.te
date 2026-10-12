@@ -1,6 +1,10 @@
-# The QTI power HAL (as in pro1x) boosts through the perf HAL and needs no
-# sysfs access of its own. The rules that were here served the libperfmgr
-# HAL carried from crDroid.
+# The QTI power HAL (as in pro1x) boosts through the perf HAL. The rules that
+# were here served the libperfmgr HAL carried from crDroid.
+
+# Double tap to wake: the HAL writes TARGET_TAP_TO_WAKE_NODE
+# (/sys/touchpanel/double_tap, labelled in genfs_contexts).
+allow hal_power_default sysfs_touchpanel:dir r_dir_perms;
+allow hal_power_default sysfs_touchpanel:file rw_file_perms;
 
 # initSupportedFps() asks for the AIDL IDisplayConfig on every ADPF session.
 # This display stack only has the HIDL one, so the lookup fails by design;
