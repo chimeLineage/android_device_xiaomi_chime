@@ -19,3 +19,4 @@ allow vendor_init device:file create;
 allow vendor_init device:file write;
 
 allow vendor_init nfc_device:chr_file { setattr getattr };
+set_prop(vendor_init, vendor_fp_prop)
