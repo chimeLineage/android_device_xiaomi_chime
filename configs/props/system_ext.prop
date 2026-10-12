@@ -20,5 +20,6 @@ bluetooth.profile.pbap.server.enabled?=true
 bluetooth.profile.sap.server.enabled?=true
 
 # Telephony
+ril.subscription.types=NV,RUIM
 ro.telephony.sim_slots.count=2
 telephony.active_modems.max_count=2

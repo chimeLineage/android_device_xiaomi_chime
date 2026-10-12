@@ -60,9 +60,6 @@ ro.media.recorder-max-base-layer-fps=60
 # Netflix custom property
 ro.netflix.bsp_rev=Q6115-31409-1
 
-# NFC DT
-ro.nfc.port=I2C
-
 # NTP
 persist.backup.ntpServer=0.pool.ntp.org
 
