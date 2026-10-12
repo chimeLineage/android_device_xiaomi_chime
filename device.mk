@@ -442,7 +442,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     init.qcom.factory.rc \
-    init.qcom.power.rc \
     init.qcom.rc \
     init.qcom.usb.rc \
     init.qti.ufs.rc \
@@ -454,7 +453,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/fstab.qcom:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom \
-    $(LOCAL_PATH)/init/fstab.zram:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.zram \
 
 # RCS
 PRODUCT_PACKAGES += \
