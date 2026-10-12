@@ -147,9 +147,6 @@ on boot
 
     setprop persist.bluetooth.a2dp_offload.disabled false
 
-    # Add set  persist.internalAntenna.enable to false for J19SREDMI-348 by hanwenhao begin
-    setprop persist.internalAntenna.enable false
-    # Add set  persist.internalAntenna.enable to false for J19SREDMI-348 by hanwenhao end
 
     setprop ro.telephony.call_ring.multiple false
 

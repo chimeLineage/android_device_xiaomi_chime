@@ -1,42 +1,8 @@
-# Allow hal_power_default to write to dt2w nodes
-allow hal_power_default input_device:dir r_dir_perms;
-allow hal_power_default input_device:chr_file rw_file_perms;
+# The QTI power HAL (as in pro1x) boosts through the perf HAL and needs no
+# sysfs access of its own. The rules that were here served the libperfmgr
+# HAL carried from crDroid.
 
-allow hal_power_default sysfs_msm_subsys:dir search;
-allow hal_power_default sysfs_msm_subsys:file rw_file_perms;
-
-
-r_dir_file(hal_power_default, input_device)
-
-allow hal_power_default sysfs_touchpanel:dir search;
-allow hal_power_default sysfs_touchpanel:file rw_file_perms;
-
-allow hal_power_default {
-  vendor_sysfs_devfreq
-  sysfs_msm_subsys
-  sysfs_fs_f2fs
-  sysfs_touchpanel
-}:dir search;
-
-allow hal_power_default {
-  cgroup
-  proc
-  sysfs_devices_system_cpu
-  vendor_sysfs_graphics
-  vendor_sysfs_kgsl
-  sysfs_msm_subsys
-  sysfs_touchpanel
-  vendor_sysfs_scsi_host 
-  sysfs_fs_f2fs
-}:{
-  file
-  lnk_file
-} rw_file_perms;
-
-# Rule for hal_power_default to access graphics composer process
-unix_socket_connect(hal_power_default, vendor_pps, hal_graphics_composer_default);
-
-# To do powerhint on nodes defined in powerhint.json
-allow hal_power_default vendor_latency_device:chr_file rw_file_perms;
-
-allow hal_power_default device:file write;
+# initSupportedFps() asks for the AIDL IDisplayConfig on every ADPF session.
+# This display stack only has the HIDL one, so the lookup fails by design;
+# the HAL logs it and carries on (the panel has a single refresh rate).
+dontaudit hal_power_default default_android_service:service_manager find;
