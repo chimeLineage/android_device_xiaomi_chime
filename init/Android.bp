@@ -45,7 +45,7 @@ prebuilt_etc {
     vendor: true,
 }
 
-prebuilt_etc {
+prebuilt_root {
     name: "init.recovery.qcom.rc",
     src: "init.recovery.qcom.rc",
     recovery: true,
