@@ -980,19 +980,9 @@ system_ext/framework/audiosphere.jar
 vendor/lib/soundfx/libmisoundfx.so
 
 # Audio Libraries (chime)
-vendor/lib/liba2dpoffload.so
 vendor/lib/libaudioalsa.so
 vendor/lib/libaudioconfigstore.so
-vendor/lib/libbatterylistener.so
-vendor/lib/libcirrusspkrprot.so
-vendor/lib/libcomprcapture.so
 vendor/lib/libdrc.so
-vendor/lib/libexthwplugin.so
-vendor/lib/libhdmiedid.so
-vendor/lib/libhfp.so
-vendor/lib/libsndmonitor.so
-vendor/lib/libspkrprot.so
-vendor/lib/libssrec.so
 vendor/lib/libsurround_3mic_proc.so
 
 # Bluetooth (chime)
@@ -1069,7 +1059,6 @@ vendor/firmware/scuba_ipa_fws.b03
 vendor/firmware/scuba_ipa_fws.b04
 vendor/firmware/scuba_ipa_fws.elf
 vendor/firmware/scuba_ipa_fws.mdt
-vendor/lib/hw/audio.primary.bengal.so
 vendor/lib/libbitmlengine.so
 vendor/lib/libcamera_nn_stub.so
 vendor/lib/libcamxfacialfeatures.so
