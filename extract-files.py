@@ -53,9 +53,9 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
         .sig_replace('13 0A 00 94', '1F 20 03 D5'),
 
-    'vendor/lib64/hw/gf_fingerprint.default.so': blob_fixup()
-        .fix_soname(),
-    'vendor/lib64/hw/focal_fingerprint.default.so': blob_fixup()
+    ('vendor/lib64/hw/fingerprint.fpc.default.so',
+     'vendor/lib64/hw/focal_fingerprint.focal.default.so',
+     'vendor/lib64/hw/gf_fingerprint.goodix.default.so',): blob_fixup()
         .fix_soname(),
 
     ('vendor/bin/STFlashTool',
