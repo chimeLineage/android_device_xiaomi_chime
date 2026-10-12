@@ -168,6 +168,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
+     android.hardware.biometrics.fingerprint-service.xiaomi \
      vendor.goodix.hardware.biometrics.fingerprint@2.1.vendor \
      com.fingerprints.extension@1.0.vendor
 

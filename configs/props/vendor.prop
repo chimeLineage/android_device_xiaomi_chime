@@ -291,3 +291,6 @@ vendor.usb.use_gadget_hal=0
 
 # WiFi
 wifi.aware.interface=wifi-aware0
+
+# Fingerprint (side-mounted, in the power button)
+persist.vendor.fingerprint.type=side
