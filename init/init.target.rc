@@ -177,10 +177,6 @@ on boot
     chmod 0777 /mnt/vendor/persist/camera/rear_dc_cal_wd.bin
     chmod 0777 /mnt/vendor/persist/camera/mi_calib_2k_output.bin
 
-# We want all cores for NFC
-    chmod 0666 /dev/st21nfc
-    chown nfc nfc /dev/st21nfc
-
 #Load WLAN driver
     insmod /vendor/lib/modules/qca_cld3_wlan.ko
 

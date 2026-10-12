@@ -13,8 +13,6 @@ $(call inherit-product, vendor/xiaomi/chime/chime-vendor.mk)
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/google/interfaces \
-    hardware/google/pixel \
     hardware/xiaomi
 
 # Product Shipping API
@@ -218,10 +216,6 @@ PRODUCT_PACKAGES += \
     libhidltransport.vendor \
     libhwbinder.vendor
 
-# IFAA manager
-PRODUCT_PACKAGES += \
-    IFAAService
-
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
@@ -293,15 +287,6 @@ PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_video_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video_le.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml
  
-# MLIPay
-PRODUCT_PACKAGES += \
-    vendor.xiaomi.hardware.mlipay@1.0.vendor \
-    vendor.xiaomi.hardware.mlipay@1.1.vendor \
-    vendor.xiaomi.hardware.mtdservice@1.0.vendor \
-    vendor.xiaomi.hardware.mtdservice@1.1.vendor \
-    vendor.xiaomi.hardware.mtdservice@1.2.vendor \
-    vendor.xiaomi.hardware.mtdservice@1.3.vendor
-
 # Network
 PRODUCT_PACKAGES += \
     android.system.net.netd@1.1.vendor
@@ -309,26 +294,6 @@ PRODUCT_PACKAGES += \
 # Neural Networks
 PRODUCT_PACKAGES += \
     android.hardware.neuralnetworks@1.3.vendor
-
-# NFC
-PRODUCT_PACKAGES += \
-    android.hardware.nfc@1.2-service.st \
-    com.android.nfc_extras \
-    libchrome.vendor \
-    nfc_nci.st21nfc.default \
-    SecureElement \
-    Tag \
-    libbase_shim
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/nfc/android.hardware.nfc@1.2-service.st.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.nfc@1.2-service.st.rc
-
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_lemon/android.hardware.nfc.ese.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_lemon/android.hardware.nfc.hce.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_lemon/android.hardware.nfc.hcef.xml \
-    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_lemon/android.hardware.nfc.uicc.xml \
-    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_lemon/android.hardware.nfc.xml
 
 # OMX
 PRODUCT_PACKAGES += \
@@ -460,7 +425,6 @@ PRODUCT_PACKAGES += \
     init.qcom.usb.rc \
     init.qti.ufs.rc \
     init.recovery.qcom.rc \
-    init.stnfc.rc \
     init.target.rc \
     fstab.qcom \
     ueventd.qcom.rc 

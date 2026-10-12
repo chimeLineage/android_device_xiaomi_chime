@@ -133,10 +133,6 @@ TARGET_USES_ION := true
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
 
-# NFC
-ODM_MANIFEST_SKUS += lemon
-ODM_MANIFEST_LEMON_FILES := $(DEVICE_PATH)/configs/vintf/manifest_lemon.xml
-
 # Power
 #TARGET_USES_INTERACTION_BOOST := true
 #TARGET_POWERHAL_MODE_EXT := $(DEVICE_PATH)/power/power-mode.cpp
