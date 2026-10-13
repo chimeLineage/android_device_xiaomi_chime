@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import re
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -41,6 +43,16 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
 }
+
+def gpu_floor_check(ctx, file, file_path, *args, **kwargs):
+    # A newer stock file with other formatting would make the regex match nothing and
+    # drop the GPU floor without a word; stop the extraction instead.
+    with open(file_path, 'r', encoding='utf-8') as f:
+        found = len(re.findall(r'Id="0x00001080" Type="[12]" Enable="true" Target="bengal"'
+                               r'\s+Resources="[^"]*, 0x42804000, 2"', f.read()))
+    if found != 2:
+        raise ValueError(f'{file_path}: GPU floor in {found} bengal scroll boosts, expected 2')
+
 
 blob_fixups: blob_fixups_user_type = {
     # As in pro1x lineage-24.0:
@@ -92,8 +104,9 @@ blob_fixups: blob_fixups_user_type = {
     # only holds while the user touches the screen (the power HAL keeps the hint until the
     # display goes idle). Measured on the phone in android-roms chime/medicoes/ab-adreno-D*.
     'vendor/etc/perf/perfboostsconfig.xml': blob_fixup()
-        .regex_replace(r'(Id="0x00001080" Type="[12]" Enable="true" Target="bengal"\s+Resources="[^"]*)"',
-                       r'\1, 0x42804000, 2"'),
+        .regex_replace(r'(Id="0x00001080" Type="[12]" Enable="true" Target="bengal"\s+Resources="(?![^"]*0x42804000)[^"]*)"',
+                       r'\1, 0x42804000, 2"')
+        .call(gpu_floor_check),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
