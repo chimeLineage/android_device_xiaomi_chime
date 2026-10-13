@@ -233,7 +233,9 @@ USE_SENSOR_MULTI_HAL := true
 TARGET_USE_AOSP_SURFACEFLINGER := true
 
 # Touchpanel
-TARGET_TAP_TO_WAKE_NODE := "/sys/touchpanel/double_tap"
+# The QTI power HAL reads the node from soong config qtipower.tap_to_wake_node;
+# the old TARGET_TAP_TO_WAKE_NODE is read by nothing in lineage-24.0.
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/touchpanel/double_tap)
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
