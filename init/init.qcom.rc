@@ -1010,3 +1010,14 @@ service vendor.audio-hal /vendor/bin/hw/android.hardware.audio.service
     writepid /dev/cpuset/foreground/tasks /dev/stune/foreground/tasks
     socket audio_hw_socket seqpacket 0666 system system
     onrestart restart audioserver
+
+# The LiveDisplay HAL keeps its connection to the composer. When the composer dies,
+# init restarts surfaceflinger and the zygote, but LiveDisplay stays bound to the dead
+# composer and reports nothing as supported, so LiveDisplayService throws during boot
+# and takes system_server down every ~15 s. Restart it once the composer is back.
+on property:init.svc.vendor.qti.hardware.display.composer=restarting
+    setprop vendor.livedisplay.composer_died 1
+
+on property:init.svc.vendor.qti.hardware.display.composer=running && property:vendor.livedisplay.composer_died=1
+    setprop vendor.livedisplay.composer_died 0
+    restart vendor.livedisplay-sdm
