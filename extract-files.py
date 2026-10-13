@@ -84,6 +84,16 @@ blob_fixups: blob_fixups_user_type = {
 
     'vendor/lib64/libdpps.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+
+    # Bengal's scroll boost (hint 0x1080, vertical and horizontal) raises CPU and DDR but
+    # not the GPU, so the GPU governor leaves it at 320 MHz while frames take 22 ms of GPU
+    # and a third of the scroll frames jank. QTI adds GPU_MIN_POWER_LEVEL to the same hint
+    # for khaje; doing it for bengal takes Settings scroll jank from 35.6% to ~3%. The floor
+    # only holds while the user touches the screen (the power HAL keeps the hint until the
+    # display goes idle). Measured on the phone in android-roms chime/medicoes/ab-adreno-D*.
+    'vendor/etc/perf/perfboostsconfig.xml': blob_fixup()
+        .regex_replace(r'(Id="0x00001080" Type="[12]" Enable="true" Target="bengal"\s+Resources="[^"]*)"',
+                       r'\1, 0x42804000, 2"'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
