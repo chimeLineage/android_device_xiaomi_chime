@@ -158,6 +158,10 @@ BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 
 # Reserve space for external GApps packages (Safe to comment out if you're building an only GApps ROM)
+# On by default: MindTheGapps for Android 17 needs about 1.1 GB, mostly in
+# /product, and with 30 MB of headroom the flashable zip cannot install.
+# RESERVE_SPACE_FOR_GAPPS=false brings back the tight images.
+RESERVE_SPACE_FOR_GAPPS ?= true
 ifeq ($(RESERVE_SPACE_FOR_GAPPS),true)
 BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := -1
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 1258291200
