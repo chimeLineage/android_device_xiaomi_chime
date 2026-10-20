@@ -27,7 +27,10 @@ vendor.audio.feature.compr_cap.enable=false
 vendor.audio.feature.compr_voip.enable=false
 vendor.audio.feature.compress_in.enable=true
 vendor.audio.feature.compress_meta_data.enable=true
-vendor.audio.feature.concurrent_capture.enable=true
+# Off: a second capture on the PCM record use case becomes a compress capture
+# (audio-record-compress2), which on this device reads nothing (cin_read 0 bytes);
+# the policy shares one primary input instead (audio_policy_configuration.xml)
+vendor.audio.feature.concurrent_capture.enable=false
 vendor.audio.feature.custom_stereo.enable=true
 vendor.audio.feature.deepbuffer_as_primary.enable=false
 vendor.audio.feature.display_port.enable=true
