@@ -103,6 +103,10 @@
         <device name="SND_DEVICE_IN_UNPROCESSED_QUAD_MIC" acdb_id="146"/>
         <device name="SND_DEVICE_IN_UNPROCESSED_HEADSET_MIC" acdb_id="147"/>
         <device name="SND_DEVICE_IN_HANDSET_GENERIC_QMIC" acdb_id="191"/>
+        <!-- Xiaomi's voice recognition calibration (audio_platform_info_idp.xml, IDP_Handset_cal.acdb):
+             with the generic handset mic (4) at 16 kHz the ADSP faults in audio_process and restarts
+             about once a second while Google voice search listens (20/10) -->
+        <device name="SND_DEVICE_IN_VOICE_REC_MIC" acdb_id="10003"/>
     </acdb_ids>
     <backend_names>
         <device name="SND_DEVICE_OUT_HEADPHONES" backend="headphones" interface="RX_CDC_DMA_RX_0"/>
