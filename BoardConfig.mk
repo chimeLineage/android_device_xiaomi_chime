@@ -134,6 +134,9 @@ TARGET_USES_ION := true
 BOARD_USES_METADATA_PARTITION := true
 
 # Power
+# The bengal perf HAL (perf@2.2) has neither the Picard hints the QTI power HAL
+# sends from hint sessions nor its headroom feedback: report both unsupported.
+$(call soong_config_set_bool,qtipower,adpf,false)
 #TARGET_USES_INTERACTION_BOOST := true
 #TARGET_POWERHAL_MODE_EXT := $(DEVICE_PATH)/power/power-mode.cpp
 
