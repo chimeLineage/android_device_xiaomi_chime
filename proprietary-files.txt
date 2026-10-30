@@ -1,6 +1,7 @@
 # Blobs do chime (POCO M3 citrus), V14.0.2.0 stock.
 # Gerado por chime/scripts/montar-proprietary-files.py: molde do pro1x lineage-24.0,
-# mais as secoes proprias do chime. Edite o script, nao este arquivo.
+# mais as secoes proprias do chime. Depois de 12/10 a lista e editada a mao (git log); rodar o
+# script de novo desfaz essas edicoes.
 # Pinned blobs come from official Xiaomi firmware: CITRUSTWGlobal_V14.0.2.0.SJFTWXM, LIMETWGlobal_V14.0.2.0.SJQTWXM.
 # ACDB
 vendor/etc/acdbdata/IDP/IDP_Bluetooth_cal.acdb
@@ -542,6 +543,12 @@ vendor/lib64/libmulawdec.so
 vendor/lib64/libgcs-osal.so
 vendor/lib64/libgcs-calwrapper.so
 vendor/lib64/libgcs-ipc.so
+
+# Hotword enrollment (the Google keyphrase on the ADSP, so "Ok Google" listens with the screen off), from LIMEGlobal V14.0.5.0
+product/priv-app/HotwordEnrollmentOKGoogleHEXAGON/HotwordEnrollmentOKGoogleHEXAGON.apk;PRESIGNED
+product/priv-app/HotwordEnrollmentXGoogleHEXAGON/HotwordEnrollmentXGoogleHEXAGON.apk;PRESIGNED
+system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
+system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
 # Media
 system_ext/lib64/libmmosal.so
@@ -1121,8 +1128,6 @@ vendor/lib64/vendor.silead.hardware.fingerprintext@1.0.so
 # GNSS (chime)
 vendor/lib64/libloc_api_wds.so
 vendor/lib64/libsynergy_loc_api.so
-
-# Google (chime)
 
 # Graphics Firmware (chime)
 vendor/firmware/a620_zap.b00
